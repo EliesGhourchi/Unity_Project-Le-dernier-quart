@@ -1838,10 +1838,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: CanneAPeche
       objectReference: {fileID: 0}
-    - target: {fileID: 1819193368573722738, guid: 1741a32087e69de4ea4aa7246411c3d8,
+    - target: {fileID: 1937058278821041622, guid: 1741a32087e69de4ea4aa7246411c3d8,
         type: 3}
-      propertyPath: m_IsKinematic
-      value: 1
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2692941152738620106, guid: 1741a32087e69de4ea4aa7246411c3d8,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 8550124728725341867, guid: 1741a32087e69de4ea4aa7246411c3d8,
         type: 3}

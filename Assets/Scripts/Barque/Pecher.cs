@@ -54,7 +54,7 @@ public class Pecher : MonoBehaviour
     {
         etat = Etat.Repos;
         Debug.Log("Attrapé !");
-        Instantiate(prises[cptrPrises], Hamecon.transform.position, Quaternion.identity);
+        Recolte = Instantiate(prises[cptrPrises], Hamecon.transform.position, Quaternion.identity, Hamecon.transform);
         cptrPrises = (cptrPrises+1)%prises.Length;
     }
 
