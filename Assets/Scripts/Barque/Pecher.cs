@@ -1,0 +1,72 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Pecher : MonoBehaviour
+{
+
+    [SerializeField] private float TminPeche = 3f;
+    [SerializeField] private float TMaxPeche = 6f;
+    private enum Etat { Repos, LigneLancee, CaMord }
+    private Etat etat = Etat.Repos;
+
+
+    [SerializeField] private GameObject[] prises;
+    private int appats = 4; // nombres d'appats
+    [SerializeField] private int cptrPrises=0;
+    [SerializeField] private GameObject Recolte;
+    [SerializeField] private GameObject Hamecon;
+
+    public void AppuiGachette()
+    {
+        switch (etat)
+        {
+            case Etat.Repos: 
+                if(appats>0){
+                    Lancer();
+                }else{
+                    Debug.Log("Plus d'appats");
+                }
+                break;
+            case Etat.LigneLancee:
+                break;
+            case Etat.CaMord:
+                Ferrer();
+                break;
+
+        }
+    }
+
+    private void Lancer()
+    {
+        appats--;
+        etat = Etat.LigneLancee;
+        Debug.Log("ligne lancée !");
+        Invoke("Mordre",Random.Range(TminPeche, TMaxPeche));
+    }
+
+    private void Mordre()
+    {
+        etat = Etat.CaMord;
+        Debug.Log("Ca Mord !");
+    }
+    private void Ferrer()
+    {
+        etat = Etat.Repos;
+        Debug.Log("Attrapé !");
+        Instantiate(prises[cptrPrises], Hamecon.transform.position, Quaternion.identity);
+        cptrPrises = (cptrPrises+1)%prises.Length;
+    }
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        appats = prises.Length;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+}

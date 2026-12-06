@@ -1353,6 +1353,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1527022235}
   - component: {fileID: 1527022234}
+  - component: {fileID: 1527022236}
   m_Layer: 0
   m_Name: XR Interaction Manager
   m_TagString: Untagged
@@ -1389,6 +1390,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1527022236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1527022233}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 017c5e3933235514c9520e1dace2a4b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ActionAssets:
+  - {fileID: -944628639613478452, guid: c348712bda248c246b8c49b3db54643f, type: 3}
 --- !u!1 &1720915316
 GameObject:
   m_ObjectHideFlags: 0
@@ -1823,35 +1838,25 @@ PrefabInstance:
       propertyPath: m_Name
       value: CanneAPeche
       objectReference: {fileID: 0}
-    - target: {fileID: 1937058278821041622, guid: 1741a32087e69de4ea4aa7246411c3d8,
+    - target: {fileID: 1819193368573722738, guid: 1741a32087e69de4ea4aa7246411c3d8,
         type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.05
-      objectReference: {fileID: 0}
-    - target: {fileID: 1937058278821041622, guid: 1741a32087e69de4ea4aa7246411c3d8,
-        type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.05
-      objectReference: {fileID: 0}
-    - target: {fileID: 1937058278821041622, guid: 1741a32087e69de4ea4aa7246411c3d8,
-        type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.05
+      propertyPath: m_IsKinematic
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8550124728725341867, guid: 1741a32087e69de4ea4aa7246411c3d8,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.42266846
+      value: 0.25
       objectReference: {fileID: 0}
     - target: {fileID: 8550124728725341867, guid: 1741a32087e69de4ea4aa7246411c3d8,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.9491315
+      value: 0.95
       objectReference: {fileID: 0}
     - target: {fileID: 8550124728725341867, guid: 1741a32087e69de4ea4aa7246411c3d8,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.11364746
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 8550124728725341867, guid: 1741a32087e69de4ea4aa7246411c3d8,
         type: 3}
