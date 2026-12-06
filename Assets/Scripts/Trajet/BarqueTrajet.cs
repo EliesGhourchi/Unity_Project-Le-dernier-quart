@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+using UnityEngine.Events;
 public class BarqueTrajet : MonoBehaviour
 {
     [SerializeField] private bool BarqueEnMarche=false;
@@ -11,6 +11,7 @@ public class BarqueTrajet : MonoBehaviour
 
     [SerializeField] private Transform Quai;
     [SerializeField] private Transform Player;
+    [SerializeField] private UnityEvent onAmmare;
 
 
 
@@ -21,6 +22,7 @@ public class BarqueTrajet : MonoBehaviour
         BarqueEnMarche=false;
         vitesse=0;
         Player.SetParent(null);
+        onAmmare.Invoke();
 
     }
 
