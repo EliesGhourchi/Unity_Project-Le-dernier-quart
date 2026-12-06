@@ -13,12 +13,15 @@ public class BarqueTrajet : MonoBehaviour
     [SerializeField] private Transform Player;
 
 
+
     public void LancerTrajet(){
         BarqueEnMarche=true;
     }
     public void Ammare(){
         BarqueEnMarche=false;
         vitesse=0;
+        Player.SetParent(null);
+
     }
 
     // Start is called before the first frame update
@@ -30,21 +33,19 @@ public class BarqueTrajet : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(BarqueEnMarche){
+        if (!BarqueEnMarche) return;
+        float distance = Vector3.Distance(transform.position, Quai.position);
+        if(BarqueEnMarche && distance >= 12.5f){
             vitesse+=vitesseAcceleration*Time.deltaTime; // acceleration
             vitesse=Mathf.Min(vitesse, vitesseMax);      // max vitesseMax
-            transform.position=Vector3.MoveTowards(transform.position,Quai.position, vitesse*Time.deltaTime);
-        }
-        if (Vector3.Distance <= 3)
-        {
-            vitesse+=vitesseAcceleration*Time.deltaTime; // acceleration
-            vitesse=Mathf.max(vitesse, 0f);      // max vitesseMax
-            transform.position=Vector3.MoveTowards(transform.position,Quai.position, vitesse*Time.deltaTime);
-            if (BarqueEnMarche && Vector3.Distance <= 0.1f)
-            {
-                Ammare();
-            }
 
+        }else{
+            vitesse-=vitesseAcceleration*Time.deltaTime; // acceleration
+            vitesse=Mathf.Max(vitesse, 0.3f);      // max vitesseM
         }
+        if (distance <= 0.05f){
+                Ammare();
+        }
+        transform.position=Vector3.MoveTowards(transform.position,Quai.position, vitesse*Time.deltaTime);
     }
 }
