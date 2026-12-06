@@ -1731,6 +1731,7 @@ GameObject:
   - component: {fileID: 794314550}
   - component: {fileID: 794314549}
   - component: {fileID: 794314548}
+  - component: {fileID: 794314552}
   m_Layer: 0
   m_Name: Barque
   m_TagString: Untagged
@@ -1825,6 +1826,27 @@ Transform:
   - {fileID: 146239975}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &794314552
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 794314547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6723b462258fc9e4997bdf1053296c43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  BarqueEnMarche: 0
+  vitesseMax: 5
+  vitesse: 0
+  vitesseAcceleration: 1
+  Quai: {fileID: 1755649272}
+  Player: {fileID: 146239975}
+  onAmmare:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
