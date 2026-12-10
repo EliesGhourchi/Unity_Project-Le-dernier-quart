@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.XR.CoreUtils;
 using UnityEngine;
 
 public class Pecher : MonoBehaviour
@@ -23,7 +24,16 @@ public class Pecher : MonoBehaviour
         {
             case Etat.Repos: 
                 if(appats>0){
-                    Lancer();
+                    if (Recolte!=null && Recolte.transform.parent == Hamecon.transform)
+                    {
+                        Debug.Log("decorcher la prise");
+                        //animation future / retour visuel pour le joueurs
+                    }
+                    else
+                    {
+                        Lancer();
+                    }
+
                 }else{
                     Debug.Log("Plus d'appats");
                 }
