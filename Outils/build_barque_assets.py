@@ -114,29 +114,68 @@ def export(fname, objs):
 # ---------------------------------------------------------------- BARQUE
 # Longueur selon Y (proue vers +Y), largeur selon X, Z vers le haut.
 # Origine : centre du fond intérieur, au niveau de la quille.
+# v2 : coque peinte (liseré crème, bleu, carène rouge), membrures, tolets,
+# et des objets autour (rames, caisse, seau, filet, corde, bouée, lanterne...).
+STATIONS = [(-1.40, 0.52, 0.48), (-0.70, 0.62, 0.46), (0.00, 0.64, 0.46),
+            (0.70, 0.56, 0.48), (1.20, 0.32, 0.54), (1.50, 0.02, 0.62)]
+
+
+def section(y):
+    """Demi-largeur et hauteur du plat-bord à la position y (interpolation linéaire)."""
+    for (y1, w1, h1), (y2, w2, h2) in zip(STATIONS, STATIONS[1:]):
+        if y1 <= y <= y2:
+            t = (y - y1) / (y2 - y1)
+            return w1 + t * (w2 - w1), h1 + t * (h2 - h1)
+    return STATIONS[-1][1], STATIONS[-1][2]
+
+
+def torus(name, loc, R, r, material, rot=(0, 0, 0), seg=12, segr=6):
+    bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=r, major_segments=seg,
+                                     minor_segments=segr, location=loc, rotation=rot)
+    o = bpy.context.active_object
+    o.name = name
+    bpy.ops.object.transform_apply(location=False, rotation=True)
+    return finish(o, material)
+
+
 def build_barque():
     reset()
-    bois = mat("Bois_Coque", "#8A5A34")
+    creme = mat("Peinture_Creme", "#EFE6D2")
+    bleu = mat("Peinture_Bleu", "#2D6E9E")
+    rouge_car = mat("Peinture_Carene", "#B5382E")
+    bois_int = mat("Bois_Interieur", "#8A5A34")
     bois_clair = mat("Bois_Banc", "#B98552")
     plat_bord = mat("Bois_PlatBord", "#5E3B22")
     gris = mat("Moteur_Gris", "#3B4148")
     rouge = mat("Moteur_Capot", "#C0392B")
     noir = mat("Moteur_Poignee", "#1E1E22")
+    acier = mat("Acier", "#9AA3A8", 0.5)
 
-    # Sections (y, demi-largeur au plat-bord, hauteur du plat-bord)
-    stations = [(-1.40, 0.52, 0.48), (-0.70, 0.62, 0.46), (0.00, 0.64, 0.46),
-                (0.70, 0.56, 0.48), (1.20, 0.32, 0.54), (1.50, 0.02, 0.62)]
-    verts, faces = [], []
-    for y, w, h in stations:
-        # plat-bord G, bouchain G, quille, bouchain D, plat-bord D
-        verts += [(-w, y, h), (-w * 0.78, y, 0.13), (0, y, 0.0), (w * 0.78, y, 0.13), (w, y, h)]
-    n = 5
-    for s in range(len(stations) - 1):
+    # --- Coque : 9 points par section, pour pouvoir peindre des bandes
+    verts, faces, mids = [], [], []
+    for y, w, h in STATIONS:
+        side = [(w, h), (w * 0.985, h - 0.09), (w * 0.86, 0.19), (w * 0.78, 0.13)]
+        pts = [(-x, y, z) for x, z in side] + [(0, y, 0.0)] + [(x, y, z) for x, z in reversed(side)]
+        verts += pts
+    n = 9
+    bande = [0, 1, 2, 2, 2, 2, 1, 0]   # 0 crème, 1 bleu, 2 carène rouge
+    for s in range(len(STATIONS) - 1):
         a, b = s * n, (s + 1) * n
         for k in range(n - 1):
             faces.append((a + k, a + k + 1, b + k + 1, b + k))
+            mids.append(bande[k])
     faces.append(tuple(range(n - 1, -1, -1)))  # tableau arrière
-    coque = mesh_from("Coque", verts, faces, bois)
+    mids.append(1)
+    me = bpy.data.meshes.new("Coque")
+    me.from_pydata(verts, [], faces)
+    me.update()
+    coque = bpy.data.objects.new("Coque", me)
+    bpy.context.collection.objects.link(coque)
+    for m in (creme, bleu, rouge_car, bois_int):
+        me.materials.append(m)
+    for p, i in zip(me.polygons, mids):
+        p.material_index = i
+    bpy.ops.object.select_all(action="DESELECT")
     bpy.context.view_layer.objects.active = coque
     coque.select_set(True)
     mod = coque.modifiers.new("Epaisseur", "SOLIDIFY")
@@ -148,40 +187,163 @@ def build_barque():
     bpy.ops.mesh.remove_doubles(threshold=0.01)
     bpy.ops.mesh.normals_make_consistent(inside=False)
     bpy.ops.object.mode_set(mode="OBJECT")
+    # Les faces tournées vers l'intérieur de la barque deviennent du bois
+    for p in coque.data.polygons:
+        c, nrm = V(p.center), V(p.normal)
+        cible = V((0, min(max(c.y, -1.25), 1.2), 0.7))
+        if (c + nrm * 0.02 - cible).length < (c - cible).length:
+            p.material_index = 3
 
     parts = [coque]
-    # Plats-bords (liseré foncé le long du bord)
+    # Plats-bords
     for side in (-1, 1):
-        for i in range(len(stations) - 1):
-            (y1, w1, h1), (y2, w2, h2) = stations[i], stations[i + 1]
+        for i in range(len(STATIONS) - 1):
+            (y1, w1, h1), (y2, w2, h2) = STATIONS[i], STATIONS[i + 1]
             parts.append(cyl(f"PlatBord_{side}_{i}", (side * w1, y1, h1 + 0.01), (side * w2, y2, h2 + 0.01),
                              0.025, plat_bord, verts=4))
+    # Membrures : les côtes en bois à l'intérieur de la coque
+    for y in (-1.15, -0.65, -0.2, 0.35, 0.8):
+        w, h = section(y)
+        for side in (-1, 1):
+            parts.append(cyl(f"Membrure_{side}_{y}", (side * (w * 0.78 - 0.05), y, 0.15),
+                             (side * (w - 0.045), y, h - 0.02), 0.018, plat_bord, verts=4))
     # Bancs
     parts.append(cube("Banc_Arriere", (0, -1.05, 0.30), (0.88, 0.26, 0.04), bois_clair))
     parts.append(cube("Banc_Milieu", (0, 0.05, 0.30), (1.06, 0.28, 0.04), bois_clair))
     parts.append(cube("Banc_Avant", (0, 0.95, 0.32), (0.70, 0.22, 0.04), bois_clair))
     # Plancher (caillebotis)
     for i, x in enumerate((-0.22, 0.0, 0.22)):
-        parts.append(cube(f"Plancher_{i}", (x, -0.15, 0.07), (0.16, 2.3, 0.025), bois_clair))
+        parts.append(cube(f"Plancher_{i}", (x, -0.15, 0.125), (0.205, 2.3, 0.025), bois_clair))
+    # Tolets (supports des rames) au milieu
+    w, h = section(0.35)
+    for side in (-1, 1):
+        x = side * w
+        parts.append(cyl(f"Tolet_{side}", (x, 0.35, h + 0.03), (x, 0.35, h + 0.10), 0.012, acier, verts=4))
+        parts.append(cube(f"ToletU_{side}", (x, 0.35, h + 0.10), (0.02, 0.09, 0.015), acier))
+    # Mât de la lanterne, à la proue
+    parts.append(cyl("Mat", (0, 1.30, 0.10), (0, 1.30, 1.30), 0.025, plat_bord, verts=6))
+    parts.append(cyl("Potence", (0, 1.30, 1.25), (0.17, 1.30, 1.25), 0.015, plat_bord, verts=4))
     barque = join("Barque", parts)
 
-    # Moteur hors-bord sur le tableau arrière
-    m_parts = [
+    # --- Moteur hors-bord sur le tableau arrière
+    moteur = join("Moteur", [
         cube("Capot", (0, -1.62, 0.62), (0.24, 0.30, 0.26), rouge),
         cube("Bloc", (0, -1.62, 0.44), (0.18, 0.22, 0.12), gris),
         cyl("Arbre", (0, -1.66, 0.40), (0, -1.66, -0.35), 0.035, gris, verts=6),
         cube("Pied", (0, -1.68, -0.38), (0.07, 0.24, 0.09), gris),
         cyl("Helice", (0, -1.82, -0.38), (0, -1.86, -0.38), 0.07, noir, verts=6),
         cube("Fixation", (0, -1.47, 0.48), (0.16, 0.10, 0.10), gris),
-    ]
-    moteur = join("Moteur", m_parts)
+    ])
     # Poignée séparée : c'est elle que le joueur attrape pour démarrer
     poignee = join("PoigneeMoteur", [
         cyl("Barre", (0, -1.60, 0.62), (0, -1.05, 0.70), 0.022, gris, verts=6),
         cyl("Grip", (0, -1.10, 0.69), (0, -0.92, 0.72), 0.032, noir, verts=8),
     ])
-    export("Barque", [barque, moteur, poignee])
-    return [barque, moteur, poignee]
+
+    # --- Rames, posées sur les bancs le long des bords (pelle vers l'arrière)
+    pelle = mat("Rame_Pelle", "#E9E2D0")
+    rames = []
+    for side, nom in ((-1, "Rame_G"), (1, "Rame_D")):
+        x = side * 0.33
+        rames.append(join(nom, [
+            cyl(f"Manche_{side}", (x, 1.00, 0.37), (x, -0.55, 0.355), 0.02, bois_clair, verts=6),
+            cube(f"Pelle_{side}", (x, -0.85, 0.35), (0.13, 0.60, 0.018), bois_clair),
+            cube(f"Bout_{side}", (x, -1.12, 0.35), (0.135, 0.08, 0.02), pelle),
+        ]))
+
+    # --- Caisse à poissons en plastique bleu (là où on pourra ranger les prises)
+    bleu_caisse = mat("Caisse_Bleu", "#3C8DC7")
+    cx, cy, cz = 0.20, 0.50, 0.14
+    L, P, H, e = 0.34, 0.46, 0.20, 0.02
+    caisse = join("Caisse", [
+        cube("Fond", (cx, cy, cz + e / 2), (L, P, e), bleu_caisse),
+        cube("Paroi_G", (cx - L / 2 + e / 2, cy, cz + H / 2), (e, P, H), bleu_caisse),
+        cube("Paroi_D", (cx + L / 2 - e / 2, cy, cz + H / 2), (e, P, H), bleu_caisse),
+        cube("Paroi_Av", (cx, cy + P / 2 - e / 2, cz + H / 2), (L, e, H), bleu_caisse),
+        cube("Paroi_Ar", (cx, cy - P / 2 + e / 2, cz + H / 2), (L, e, H), bleu_caisse),
+    ])
+
+    # --- Seau en zinc avec un peu d'eau
+    eau = mat("Eau_Seau", "#2C4A5E")
+    seau = join("Seau", [
+        cyl("Corps", (-0.30, -0.62, 0.14), (-0.30, -0.62, 0.36), 0.10, acier, verts=10, r2=0.13),
+        cyl("Eau", (-0.30, -0.62, 0.335), (-0.30, -0.62, 0.365), 0.122, eau, verts=10),
+        cyl("Anse", (-0.43, -0.62, 0.36), (-0.17, -0.62, 0.36), 0.007, gris, verts=4),
+    ])
+
+    # --- Bidon d'essence rouge pour le moteur
+    rouge_bidon = mat("Bidon_Rouge", "#C93A2F")
+    bidon = join("Bidon", [
+        cube("Corps", (0.30, -0.62, 0.24), (0.20, 0.30, 0.20), rouge_bidon),
+        cyl("Bouchon", (0.30, -0.53, 0.34), (0.30, -0.53, 0.38), 0.025, noir, verts=6),
+    ])
+
+    # --- Filet de pêche en tas, avec ses flotteurs orange
+    vert = mat("Filet_Vert", "#4E7D5B")
+    orange = mat("Flotteur_Orange", "#E8772E")
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=1, location=(-0.22, 0.50, 0.20))
+    tas = bpy.context.active_object
+    tas.name = "Tas"
+    tas.scale = (0.20, 0.27, 0.09)
+    bpy.ops.object.transform_apply(location=False, scale=True)
+    import random
+    random.seed(4)
+    for v in tas.data.vertices:
+        v.co += V((random.uniform(-0.03, 0.03), random.uniform(-0.03, 0.03), random.uniform(-0.02, 0.03)))
+    finish(tas, vert)
+    filet = join("Filet", [tas] + [
+        sphere(f"Flotteur_{i}", p, (0.035, 0.035, 0.03), orange, seg=6, rings=4)
+        for i, p in enumerate([(-0.30, 0.40, 0.27), (-0.15, 0.62, 0.26), (-0.24, 0.66, 0.23)])
+    ])
+
+    # --- Rouleau de corde à l'avant
+    corde_m = mat("Corde", "#C8A96A")
+    corde = join("Corde", [
+        torus("Tour1", (-0.13, 0.95, 0.365), 0.10, 0.028, corde_m),
+        torus("Tour2", (-0.13, 0.95, 0.41), 0.085, 0.026, corde_m),
+    ])
+
+    # --- Pare-battages orange qui pendent à l'extérieur
+    p_parts = []
+    for side in (-1, 1):
+        for y in (-0.55, 0.45):
+            w, h = section(y)
+            x = side * (w + 0.065)
+            p_parts.append(cyl(f"PB_{side}_{y}", (x, y, h - 0.13), (x, y, h - 0.38), 0.055, orange, verts=8))
+            p_parts.append(cyl(f"Bout_{side}_{y}", (side * w, y, h + 0.02), (x, y, h - 0.13), 0.008, corde_m, verts=4))
+    pare_battages = join("PareBattages", p_parts)
+
+    # --- Bouée couronne rouge et blanche accrochée au mât
+    rouge_b = mat("Bouee_Rouge", "#D23B2E")
+    blanc_b = mat("Bouee_Blanc", "#F4F1EA")
+    bouee = torus("Bouee", (0, 1.22, 0.62), 0.17, 0.045, rouge_b, rot=(math.radians(90), 0, 0), seg=16)
+    bouee.data.materials.append(blanc_b)
+    for p in bouee.data.polygons:
+        ang = math.atan2(p.center.z, p.center.x)  # maillage centré sur l'origine de l'objet
+        p.material_index = int((ang + math.pi) / (math.pi / 4)) % 2
+
+    # --- Lanterne suspendue à la potence (ajouter une Point Light dans Unity)
+    verre = mat("Lanterne_Verre", "#FFD36B", 0.3)
+    lx, ly = 0.15, 1.30
+    lanterne = join("Lanterne", [
+        cyl("Crochet", (lx, ly, 1.25), (lx, ly, 1.18), 0.006, noir, verts=4),
+        cyl("Chapeau", (lx, ly, 1.12), (lx, ly, 1.18), 0.065, noir, verts=6, r2=0.015),
+        cyl("Verre", (lx, ly, 1.00), (lx, ly, 1.12), 0.045, verre, verts=6),
+        cyl("Socle", (lx, ly, 0.97), (lx, ly, 1.00), 0.055, noir, verts=6),
+    ])
+
+    # Objets mobiles : origine au centre de l'objet (sinon la main les tiendrait
+    # depuis le centre de la barque). La coque, le moteur et la poignée gardent
+    # l'origine de la barque pour rester bien placés.
+    mobiles = rames + [caisse, seau, bidon, filet, corde, bouee, lanterne]
+    for o in mobiles:
+        bpy.ops.object.select_all(action="DESELECT")
+        o.select_set(True)
+        bpy.context.view_layer.objects.active = o
+        bpy.ops.object.origin_set(type="ORIGIN_GEOMETRY", center="BOUNDS")
+    objs = [barque, moteur, poignee, pare_battages] + mobiles
+    export("Barque", objs)
+    return objs
 
 
 # ---------------------------------------------------------------- CANNE

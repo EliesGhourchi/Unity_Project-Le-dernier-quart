@@ -17,13 +17,18 @@ public class Pecher : MonoBehaviour
     [SerializeField] private int cptrPrises=0;
     [SerializeField] private GameObject Recolte;
     [SerializeField] private GameObject Hamecon;
-
+    private bool finPeche = false;
+    public void RangerLigne(){
+        CancelInvoke("Mordre");
+        etat=Etat.Repos;
+        finPeche= true;
+    }
     public void AppuiGachette()
     {
         switch (etat)
         {
             case Etat.Repos: 
-                if(appats>0){
+                if(appats>0 && finPeche==false){
                     if (Recolte!=null && Recolte.transform.parent == Hamecon.transform)
                     {
                         Debug.Log("decorcher la prise");
@@ -35,7 +40,14 @@ public class Pecher : MonoBehaviour
                     }
 
                 }else{
-                    Debug.Log("Plus d'appats");
+                    if (appats <= 0)
+                    {
+                        Debug.Log("Plus d'appats");
+                    }
+                    if (finPeche == true)
+                    {
+                        Debug.Log("Vous ne pouvez plus pecher pour le moment");
+                    }
                 }
                 break;
             case Etat.LigneLancee:
