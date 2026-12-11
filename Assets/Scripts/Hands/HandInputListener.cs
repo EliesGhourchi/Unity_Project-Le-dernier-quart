@@ -14,3 +14,4 @@ public class HandInputListener: MonoBehaviour
         handAnimator.SetFloat(name:"Grip", gripValue);
     }
 }
+    

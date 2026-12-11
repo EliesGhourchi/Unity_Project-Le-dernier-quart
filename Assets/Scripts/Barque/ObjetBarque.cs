@@ -31,8 +31,8 @@ public class ObjetBarque : MonoBehaviour
         else
         {
             transform.SetParent(null);
-            rb.isKinematic=false;
         }
+        rb.isKinematic = false;
     }
     // Start is called before the first frame update
     void Start()
