@@ -409,44 +409,201 @@ def build_poisson():
 
 
 def build_botte():
+    """Vieille botte repêchée : caoutchouc délavé, bord déchiré, trou sur le côté,
+    semelle décollée à l'avant et algues accrochées."""
     reset()
-    caoutchouc = mat("Botte_Caoutchouc", "#2F5240")
-    semelle = mat("Botte_Semelle", "#1E1E22")
-    revers = mat("Botte_Revers", "#3E6B54")
-    # Pend par le haut de la tige : origine en haut, la botte descend
-    parts = [
-        cyl("Revers", (0, 0, 0.0), (0, 0, -0.04), 0.068, revers, verts=8),
-        cyl("Tige", (0, 0, -0.04), (0, 0, -0.30), 0.062, caoutchouc, verts=8, r2=0.058),
-        cube("Pied", (0.06, 0, -0.33), (0.22, 0.11, 0.08), caoutchouc),
-        cube("Semelle", (0.06, 0, -0.375), (0.23, 0.115, 0.02), semelle),
-    ]
-    o = join("Botte", parts)
+    caoutchouc = mat("Botte_Caoutchouc", "#56604A")
+    interieur = mat("Botte_Interieur", "#1A1C18")
+    semelle = mat("Botte_Semelle", "#2A2622")
+    algue = mat("Botte_Algue", "#5F8A3A")
+    import random
+    random.seed(7)
+
+    # Tige : tube ouvert en haut, bord déchiré, un trou sur le côté
+    bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=0.062, depth=0.30,
+                                        location=(0, 0, -0.15), end_fill_type="NOTHING")
+    tige = bpy.context.active_object
+    tige.name = "Tige"
+    bm = bmesh.new()
+    bm.from_mesh(tige.data)
+    # 3 anneaux en plus sur la hauteur, pour pouvoir percer un petit trou
+    verticales = [e for e in bm.edges if abs(e.verts[0].co.z - e.verts[1].co.z) > 0.1]
+    bmesh.ops.subdivide_edges(bm, edges=verticales, cuts=3, use_grid_fill=False)
+    for v in bm.verts:
+        if v.co.z > 0:                       # bord du haut déchiré
+            v.co.z -= random.uniform(0.0, 0.045)
+        else:                                # le bas se resserre vers la cheville
+            v.co.x *= 0.92
+            v.co.y *= 0.92
+    # Trou : on enlève une face du côté (vers -Y, visible de face)
+    trou = max(bm.faces, key=lambda f: -f.calc_center_median().y - abs(f.calc_center_median().z + 0.11))
+    bmesh.ops.delete(bm, geom=[trou], context="FACES")
+    bm.to_mesh(tige.data)
+    bm.free()
+    tige.data.materials.append(caoutchouc)
+    tige.data.materials.append(interieur)
+    bpy.ops.object.select_all(action="DESELECT")
+    tige.select_set(True)
+    bpy.context.view_layer.objects.active = tige
+    mod = tige.modifiers.new("Epaisseur", "SOLIDIFY")
+    mod.thickness = 0.006
+    mod.offset = -1
+    bpy.ops.object.modifier_apply(modifier=mod.name)
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.normals_make_consistent(inside=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    for p in tige.data.polygons:             # faces tournées vers l'axe = intérieur sombre
+        c, n = V(p.center), V(p.normal)
+        if V((c.x, c.y, 0)).dot(V((n.x, n.y, 0))) < 0:
+            p.material_index = 1
+    # Fond de la tige (on voit du noir en regardant dedans)
+    fond = cyl("Fond", (0, 0, -0.29), (0, 0, -0.285), 0.055, interieur, verts=10)
+
+    # Pied, et semelle décollée à l'avant (charnière au talon)
+    pied = cube("Pied", (0.06, 0, -0.33), (0.22, 0.11, 0.07), caoutchouc)
+    bouche = cube("Bouche", (0.10, 0, -0.367), (0.13, 0.10, 0.004), interieur)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0.06, 0, -0.378))
+    sem = bpy.context.active_object
+    sem.name = "Semelle"
+    sem.scale = (0.23, 0.115, 0.02)
+    bpy.ops.object.transform_apply(location=True, scale=True)
+    # pivot au talon, puis rotation vers le bas
+    talon = V((-0.055, 0, -0.368))
+    for v in sem.data.vertices:
+        v.co -= talon
+    sem.location = talon
+    sem.rotation_euler = (0, math.radians(14), 0)
+    bpy.ops.object.transform_apply(location=True, rotation=True)
+    finish(sem, semelle)
+
+    # Algues qui pendent du bord et du trou
+    algues = []
+    for i, (x, y, z, l) in enumerate([(0.05, -0.035, -0.02, 0.10), (-0.04, -0.05, -0.03, 0.07),
+                                       (0.0, -0.064, -0.13, 0.08), (0.055, 0.03, -0.25, 0.06)]):
+        algues.append(cyl(f"Algue_{i}", (x, y, z), (x * 1.05 + 0.01, y * 1.1, z - l), 0.009,
+                          algue, verts=4, r2=0.002))
+    # Une rustine sur le côté
+    rustine = cube("Rustine", (-0.045, 0.045, -0.20), (0.004, 0.05, 0.04), semelle,
+                   rot=(0, 0, math.radians(-45)))
+
+    o = join("Botte", [tige, fond, pied, bouche, sem, rustine] + algues)
     export("Botte", [o])
     return [o]
 
 
 def build_pied_de_biche():
+    """Pied-de-biche repêché, en fer sombre rouillé. Crosse courte et serrée terminée par
+    une griffe plate fendue (le « pied de biche »), bout plat en biseau de l'autre côté."""
     reset()
-    rouille = mat("PiedDeBiche_Rouille", "#8E4A2E")
-    acier = mat("PiedDeBiche_Acier", "#5C636B")
-    # Origine au bout du crochet (là où l'hameçon le tient), la barre descend
-    a = (0, 0, 0)
-    b = (0.06, 0, -0.04)
-    c = (0.07, 0, -0.10)
-    d = (0.07, 0, -0.50)
-    e = (0.11, 0, -0.55)
-    parts = [
-        cyl("Crochet_1", a, b, 0.012, acier, verts=6),
-        cyl("Crochet_2", b, c, 0.012, rouille, verts=6),
-        cyl("Barre", c, d, 0.013, rouille, verts=6),
-        cyl("Pied", d, e, 0.012, acier, verts=6, r2=0.006),
-    ]
+    fer = mat("PiedDeBiche_Fer", "#3A3F45", 0.6)
+    rouille = mat("PiedDeBiche_Rouille", "#9A5530")
+    acier = mat("PiedDeBiche_Acier", "#8C949B", 0.4)
+    coquille = mat("PiedDeBiche_Coquillage", "#D8D2C0")
+    import random
+    random.seed(5)
+    r = 0.014                     # barre hexagonale épaisse
+    R = 0.032                     # crosse serrée
+    bx = 0.0                      # la barre est sur l'axe vertical
+    cx, cz = bx - R, -0.045       # centre de la crosse
+    parts = []
+
+    # Barre : 0,52 m, fer sombre avec des plaques de rouille irrégulières
+    zs = [cz, cz - 0.46]
+    # Plaques de rouille irrégulières collées sur la barre (pas des rayures)
+    for i in range(7):
+        zz = cz - random.uniform(0.03, 0.43)
+        ang = random.uniform(0, 2 * math.pi)
+        p = (bx + math.cos(ang) * r * 0.9, math.sin(ang) * r * 0.9, zz)
+        parts.append(sphere(f"Rouille_{i}", p, (0.011, 0.011, random.uniform(0.015, 0.035)),
+                            rouille, seg=6, rings=3))
+
+    # Crosse : arc de 0° à 160° seulement (forme de col de cygne, pas de canne)
+    n = 6
+    pts = []
+    for i in range(n + 1):
+        t = math.radians(160 * i / n)
+        pts.append(V((cx + R * math.cos(t), 0, cz + R * math.sin(t))))
+    # Barre + crosse d'un seul tube : on fait glisser un hexagone le long du chemin
+    chemin = [V((bx, 0, zs[1])), V((bx, 0, cz - 0.2))] + pts
+    verts, faces = [], []
+    for i, p in enumerate(chemin):
+        a = chemin[min(i + 1, len(chemin) - 1)] - chemin[max(i - 1, 0)]
+        t = a.normalized()
+        u = V((0, 1, 0))
+        w = t.cross(u)
+        for k in range(6):
+            ang = math.radians(60 * k + 30)
+            verts.append(tuple(p + (u * math.cos(ang) + w * math.sin(ang)) * r))
+    for i in range(len(chemin) - 1):
+        for k in range(6):
+            a0, a1 = i * 6 + k, i * 6 + (k + 1) % 6
+            faces.append((a0, a1, a1 + 6, a0 + 6))
+    faces.append(tuple(range(5, -1, -1)))
+    last = (len(chemin) - 1) * 6
+    faces.append(tuple(range(last, last + 6)))
+    tube = mesh_from("Tube", verts, faces, fer)
+    parts.append(tube)
+
+    # Griffe : deux lames plates en V, larges et bien visibles
+    fin = pts[-1]
+    tangente = (pts[-1] - pts[-2]).normalized()
+    angle = math.atan2(-tangente.z, tangente.x)
+    for k, y in enumerate((-0.011, 0.011)):
+        centre = fin + tangente * 0.03 + V((0, y * 1.5, 0))
+        parts.append(cube(f"Griffe_{k}", centre, (0.06, 0.016, 0.009), acier,
+                          rot=(0, angle, math.radians(10 if y > 0 else -10))))
+
+    # Bout plat en biseau, légèrement coudé
+    base = V((bx, 0, zs[-1]))
+    cou = math.radians(12)
+    dirb = V((math.sin(cou), 0, -math.cos(cou)))
+    parts.append(cyl("Col", base, base + dirb * 0.03, r, fer, verts=6))
+    parts.append(cube("Biseau", base + dirb * 0.055, (0.008, 0.03, 0.05), acier, rot=(0, cou, 0)))
+
+    # Quelques coquillages collés
+    for i in range(4):
+        zz = cz - random.uniform(0.12, 0.45)
+        ang = random.uniform(-1.3, 1.3)
+        p = (bx + math.cos(ang) * r, math.sin(ang) * r, zz)
+        parts.append(sphere(f"Coquillage_{i}", p, (0.01, 0.01, 0.007), coquille, seg=6, rings=3))
+
     o = join("PiedDeBiche", parts)
+    # Origine au sommet de la crosse : c'est là que l'hameçon le tient
+    top = max((o.matrix_world @ v.co).z for v in o.data.vertices)
+    for v in o.data.vertices:
+        v.co.z -= top
+        v.co.x -= cx
     export("PiedDeBiche", [o])
     return [o]
 
 
+# ---------------------------------------------------------------- ZONE BARQUE
+# Forme invisible pour le trigger « dans la barque » : la coque prolongée de 0,9 m
+# au-dessus du bord, partout pareil (pas de « tente » à cause du mât).
+# Même origine que la barque : on la pose avec la même position et rotation que le modèle.
+def build_zone_barque():
+    reset()
+    m = mat("Zone", "#00FF00")
+    verts = []
+    for y, w, h in STATIONS:
+        w = max(w, 0.05)
+        verts += [(-w * 0.78, y, 0.10), (w * 0.78, y, 0.10), (0, y, 0.0),
+                  (-w, y, h + 0.9), (w, y, h + 0.9)]
+    o = mesh_from("ZoneBarque", verts, [], m)
+    bpy.ops.object.select_all(action="DESELECT")
+    o.select_set(True)
+    bpy.context.view_layer.objects.active = o
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.convex_hull()
+    bpy.ops.object.mode_set(mode="OBJECT")
+    export("ZoneBarque", [o])
+    return [o]
+
+
 build_barque()
+build_zone_barque()
 build_canne()
 build_poisson()
 build_botte()
