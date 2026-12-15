@@ -145,6 +145,28 @@ for f, al, bob in [(1, 40, 0), (6, -35, 0.03), (11, 40, 0)]:
     pose_world("Corps", Euler((D(-10), 0, 0))); ailes(al); pose_world("Pattes", Euler((D(80), 0, 0)))
     key(TOUS, f)
 
+# --- TOURNE : grand cercle en boucle au-dessus de l'île, part du point d'arrivée d'Envol et y revient
+# Départ : (0, -20, 6.5), cap -Y. Centre du cercle à +X (à gauche de la mouette) -> virage à gauche.
+a = bpy.data.actions.new("Tourne"); a.use_fake_user = True; arm.animation_data.action = a
+R, CX, CY, NB = 12.0, 12.0, -20.0, 240          # rayon 12 m, 240 images (8 s à 30 i/s) ~ 9,4 m/s
+prec = {}
+for f in range(1, NB + 2, 4):
+    t = (f - 1) / NB                              # 0 -> 1 sur un tour
+    th = math.pi + 2 * math.pi * t                # angle sur le cercle : 180° -> 540°
+    x, y = CX + R * math.cos(th), CY + R * math.sin(th)
+    z = 6.5 + 1.5 * (1 - math.cos(2 * math.pi * t)) / 2   # monte jusqu'à 8 m puis redescend
+    rz = math.degrees(th) - 360                   # cap = tangente au cercle (-180° -> +180°)
+    plane = not (f <= 33 or 121 <= f <= 153)      # deux séries de battements, le reste en vol plané
+    al = 5 if plane else (40 if (f // 4) % 2 == 0 else -35)
+    reset_pose(); racine(rz, x, y, z)
+    pose_world("Corps", Euler((D(-5), D(-20), 0)))   # penchée vers l'intérieur du virage
+    ailes(al); pose_world("Pattes", Euler((D(80), 0, 0)))
+    for n in TOUS:   # continuité des quaternions (pas de demi-tour parasite entre deux clés)
+        q = pb[n].rotation_quaternion
+        if n in prec and q.dot(prec[n]) < 0: pb[n].rotation_quaternion = -q
+        prec[n] = pb[n].rotation_quaternion.copy()
+    key(TOUS, f)
+
 arm.animation_data.action = bpy.data.actions["Posee"]
 
 OUTD = sys.argv[1]
