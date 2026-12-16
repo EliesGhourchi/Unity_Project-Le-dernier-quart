@@ -5,6 +5,7 @@ using UnityEngine;
 public class DeclencheurMouette : MonoBehaviour
 {
     [SerializeField] private Animator animMouette;
+    [SerializeField] private AmpouleGresille ampoule;
     private bool dejaEnvolee=false; 
 
 
@@ -15,6 +16,7 @@ public class DeclencheurMouette : MonoBehaviour
         {
             dejaEnvolee=true;
             animMouette.SetTrigger("Envol");
+            ampoule.Crise();
         }
     }
 }

@@ -54,8 +54,8 @@ Material:
     - _HauteurVagues: 0.3
     - _LargeurEcume: 0.4
     - _Maree: 0.08
-    - _Profondeur: 1
-    - _ProfondeurOpacite: 2
+    - _Profondeur: 3
+    - _ProfondeurOpacite: 1.5
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:
