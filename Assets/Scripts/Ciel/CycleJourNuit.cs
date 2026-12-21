@@ -32,6 +32,7 @@ public class CycleJourNuit : MonoBehaviour
     [SerializeField] private Gradient couleurCielBas;
     [SerializeField] private Gradient couleurCielHaut;
     [SerializeField] private AnimationCurve intensiteReflets;
+    [SerializeField] private AnimationCurve densiteBrume;
     
     // Start is called before the first frame update
     void Start()
@@ -73,7 +74,8 @@ public class CycleJourNuit : MonoBehaviour
         RenderSettings.skybox.SetVector("_DirLune", -T_Lune.forward);
         RenderSettings.skybox.SetVector("_DirSoleil", -transform.forward);
         RenderSettings.skybox.SetColor("_CouleurDisqueSoleil", couleurSoleil.Evaluate(progression));
-        
+
         RenderSettings.fogColor=couleurCielBas.Evaluate(progression);
+        RenderSettings.fogDensity=densiteBrume.Evaluate(progression);
     }
 }
