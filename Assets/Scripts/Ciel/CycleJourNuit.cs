@@ -33,7 +33,10 @@ public class CycleJourNuit : MonoBehaviour
     [SerializeField] private Gradient couleurCielHaut;
     [SerializeField] private AnimationCurve intensiteReflets;
     [SerializeField] private AnimationCurve densiteBrume;
-    
+
+//pluie
+    [SerializeField] private ParticleSystem pluie;
+    [SerializeField] private AnimationCurve intensitePluie;
     // Start is called before the first frame update
     void Start()
     {
@@ -77,6 +80,7 @@ public class CycleJourNuit : MonoBehaviour
 
         RenderSettings.fogColor=couleurCielBas.Evaluate(progression);
         RenderSettings.fogDensity=densiteBrume.Evaluate(progression);
+        //choix de la source de lumiere
         if (Soleil.intensity > Lune.intensity)
         {
             RenderSettings.sun=Soleil;
@@ -85,5 +89,8 @@ public class CycleJourNuit : MonoBehaviour
         {
             RenderSettings.sun=Lune;
         }
+        //pluie
+        var emission = pluie.emission;
+        emission.rateOverTime = intensitePluie.Evaluate(progression);
     }
 }
