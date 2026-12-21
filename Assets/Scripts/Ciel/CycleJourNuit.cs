@@ -77,5 +77,13 @@ public class CycleJourNuit : MonoBehaviour
 
         RenderSettings.fogColor=couleurCielBas.Evaluate(progression);
         RenderSettings.fogDensity=densiteBrume.Evaluate(progression);
+        if (Soleil.intensity > Lune.intensity)
+        {
+            RenderSettings.sun=Soleil;
+        }
+        else
+        {
+            RenderSettings.sun=Lune;
+        }
     }
 }
