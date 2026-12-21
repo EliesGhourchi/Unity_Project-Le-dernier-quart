@@ -20,14 +20,17 @@ public class CycleJourNuit : MonoBehaviour
 // lune
     [SerializeField] private Gradient couleurAmbiante;
     [SerializeField] private float angleDebutLune =-10.0f;
-    [SerializeField] private float angleFinLune =-45.0f;
+    [SerializeField] private float angleFinLune =45.0f;
     [SerializeField] private Gradient couleurLune;
     [SerializeField] private AnimationCurve intensiteLune;
     [SerializeField] private Light Lune;
     [SerializeField] private Transform T_Lune;
     private float angleLune =0.0f;
-
     private float angleYLune =0.0f;
+
+//ciel
+    [SerializeField] private Gradient couleurCielBas;
+    [SerializeField] private Gradient couleurCielHaut;
     [SerializeField] private AnimationCurve intensiteReflets;
     
     // Start is called before the first frame update
@@ -43,23 +46,34 @@ public class CycleJourNuit : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        //Calcul progression du soleil
         progression = Mathf.MoveTowards(progression,plafond,vitesse*Time.deltaTime);
-        
+        //Calcul angle soleil et affectation a l'objet
         angleSoleil = Mathf.Lerp(angleDebutSoleil, angleFinSoleil, progression);
         transform.rotation = Quaternion.Euler(angleSoleil, angleYSoleil, 0);
-        
+        //couleur et intensité du soleil en fonction de la progression
         Soleil.color = couleurSoleil.Evaluate(progression);
         Soleil.intensity = intensiteSoleil.Evaluate(progression);
-
+        //couleur ambient
         RenderSettings.ambientLight = couleurAmbiante.Evaluate(progression);
 
+        //Calcul angle lune et affectation a l'objet
         angleLune = Mathf.Lerp(angleDebutLune, angleFinLune, progression);
         T_Lune.rotation = Quaternion.Euler(angleLune, angleYLune, 0);
-        
+        //couleur et intensité du lune en fonction de la progression
         Lune.color = couleurLune.Evaluate(progression);
         Lune.intensity = intensiteLune.Evaluate(progression);
 
         RenderSettings.reflectionIntensity = intensiteReflets.Evaluate(progression);
 
+        //choix de la couleur du ciel en fonction de la progression
+        RenderSettings.skybox.SetColor("_CouleurBas", couleurCielBas.Evaluate(progression));
+        RenderSettings.skybox.SetColor("_CouleurHaut", couleurCielHaut.Evaluate(progression));
+        //placement de la lune et du soleil dans le ciel
+        RenderSettings.skybox.SetVector("_DirLune", -T_Lune.forward);
+        RenderSettings.skybox.SetVector("_DirSoleil", -transform.forward);
+        RenderSettings.skybox.SetColor("_CouleurDisqueSoleil", couleurSoleil.Evaluate(progression));
+        
+        RenderSettings.fogColor=couleurCielBas.Evaluate(progression);
     }
 }

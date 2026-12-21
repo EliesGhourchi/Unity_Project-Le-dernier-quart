@@ -15,10 +15,10 @@ OcclusionCullingSettings:
 RenderSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 9
-  m_Fog: 0
+  m_Fog: 1
   m_FogColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-  m_FogMode: 3
-  m_FogDensity: 0.01
+  m_FogMode: 2
+  m_FogDensity: 0.005
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
@@ -27,7 +27,7 @@ RenderSettings:
   m_AmbientIntensity: 1
   m_AmbientMode: 3
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10304, guid: 0000000000000000f000000000000000, type: 0}
+  m_SkyboxMaterial: {fileID: 2100000, guid: e8794bbce24121f4eb5241b54bac822c, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -8521,7 +8521,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   progression: 0
-  plafond: 0
+  plafond: 1
   vitesse: 0.05
   angleDebutSoleil: 25
   angleFinSoleil: -35
@@ -8615,16 +8615,16 @@ MonoBehaviour:
   couleurLune:
     serializedVersion: 2
     key0: {r: 0.6156863, g: 0.7058824, b: 0.8773585, a: 1}
-    key1: {r: 0.6156863, g: 0.7058824, b: 0.8773585, a: 1}
-    key2: {r: 0, g: 0, b: 0, a: 0}
+    key1: {r: 0.9411765, g: 0.627451, b: 0.4392157, a: 1}
+    key2: {r: 0.6156863, g: 0.7058824, b: 0.8773585, a: 0}
     key3: {r: 0, g: 0, b: 0, a: 0}
     key4: {r: 0, g: 0, b: 0, a: 0}
     key5: {r: 0, g: 0, b: 0, a: 0}
     key6: {r: 0, g: 0, b: 0, a: 0}
     key7: {r: 0, g: 0, b: 0, a: 0}
     ctime0: 0
-    ctime1: 65535
-    ctime2: 0
+    ctime1: 36044
+    ctime2: 65535
     ctime3: 0
     ctime4: 0
     ctime5: 0
@@ -8640,7 +8640,7 @@ MonoBehaviour:
     atime7: 0
     m_Mode: 0
     m_ColorSpace: -1
-    m_NumColorKeys: 2
+    m_NumColorKeys: 3
     m_NumAlphaKeys: 2
   intensiteLune:
     serializedVersion: 2
@@ -8677,6 +8677,66 @@ MonoBehaviour:
     m_RotationOrder: 4
   Lune: {fileID: 2108810622}
   T_Lune: {fileID: 2108810623}
+  couleurCielBas:
+    serializedVersion: 2
+    key0: {r: 0.8117647, g: 0.8901961, b: 0.9411765, a: 1}
+    key1: {r: 0.9411765, g: 0.627451, b: 0.4392157, a: 1}
+    key2: {r: 0.22745098, g: 0.24705882, b: 0.3882353, a: 0}
+    key3: {r: 0.078431375, g: 0.13725491, b: 0.23529412, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 36044
+    ctime2: 52428
+    ctime3: 65535
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 4
+    m_NumAlphaKeys: 2
+  couleurCielHaut:
+    serializedVersion: 2
+    key0: {r: 0.30980393, g: 0.56078434, b: 0.8392157, a: 1}
+    key1: {r: 0.24313726, g: 0.3529412, b: 0.54901963, a: 1}
+    key2: {r: 0.078431375, g: 0.11764706, b: 0.22745098, a: 0}
+    key3: {r: 0.019607844, g: 0.039215688, b: 0.09019608, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 36044
+    ctime2: 52428
+    ctime3: 65535
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 4
+    m_NumAlphaKeys: 2
   intensiteReflets:
     serializedVersion: 2
     m_Curve:

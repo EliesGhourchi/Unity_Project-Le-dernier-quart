@@ -1879,10 +1879,10 @@
         "m_Expanded": false,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1319.0,
-            "y": 184.00003051757813,
+            "x": -1330.0,
+            "y": 363.0,
             "width": 119.0,
-            "height": 101.00003051757813
+            "height": 100.0
         }
     },
     "m_Slots": [
@@ -2427,7 +2427,7 @@
     "m_ObjectId": "108d36c4c9184be994c72b91a138e3a2",
     "m_Title": "Transparence",
     "m_Position": {
-        "x": -2295.999755859375,
+        "x": -2296.0,
         "y": -66.0
     }
 }
@@ -3176,10 +3176,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1535.0,
-            "y": 184.00003051757813,
-            "width": 205.9998779296875,
-            "height": 130.99993896484376
+            "x": -1546.0,
+            "y": 363.0,
+            "width": 206.0,
+            "height": 131.0
         }
     },
     "m_Slots": [
@@ -4097,9 +4097,9 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1191.0001220703125,
-            "y": 184.00003051757813,
-            "width": 128.0001220703125,
+            "x": -1202.0,
+            "y": 363.0,
+            "width": 128.0,
             "height": 101.00003051757813
         }
     },
@@ -4315,7 +4315,7 @@
     "m_ObjectId": "46378dac82a8438abd32b679c12eb263",
     "m_Title": "Facettes low poly",
     "m_Position": {
-        "x": -953.999755859375,
+        "x": -954.0,
         "y": 624.0
     }
 }
@@ -4834,8 +4834,8 @@
     "m_ObjectId": "55383f5b1e924de1bbd4304af0129a34",
     "m_Title": "Écume",
     "m_Position": {
-        "x": -1609.999755859375,
-        "y": -81.99999237060547
+        "x": -1610.0,
+        "y": -82.0
     }
 }
 
@@ -6709,7 +6709,7 @@
     "m_Title": "Épaisseur d'eau",
     "m_Position": {
         "x": -2916.0,
-        "y": -158.0001220703125
+        "y": -158.0
     }
 }
 
@@ -7233,8 +7233,8 @@
         "m_Expanded": false,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1350.0,
-            "y": 338.9999694824219,
+            "x": -1360.0,
+            "y": 261.0,
             "width": 126.0,
             "height": 94.0
         }
@@ -8403,10 +8403,10 @@
         "m_Expanded": false,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1441.0,
-            "y": 338.9999694824219,
+            "x": -1451.0,
+            "y": 261.0,
             "width": 79.0,
-            "height": 77.00006103515625
+            "height": 76.00003051757813
         }
     },
     "m_Slots": [
@@ -9285,8 +9285,8 @@
     "m_ObjectId": "c0ee93b6469c4a76bce77b401684481a",
     "m_Title": "Coordonnées du bruit",
     "m_Position": {
-        "x": -2271.333251953125,
-        "y": -692.6666870117188
+        "x": -2271.0,
+        "y": -693.0
     }
 }
 
@@ -10987,8 +10987,8 @@
     "m_ObjectId": "e596bb8a90cc46d590b53db56f473e3b",
     "m_Title": "Bruit centré",
     "m_Position": {
-        "x": -1431.333251953125,
-        "y": -678.6666870117188
+        "x": -1431.0,
+        "y": -679.0
     }
 }
 
@@ -11102,7 +11102,7 @@
     "m_Title": "Hauteur selon la zone",
     "m_Position": {
         "x": -1572.0,
-        "y": -916.666748046875
+        "y": -917.0
     }
 }
 
@@ -11237,7 +11237,7 @@
     "m_ObjectId": "ea768b6705b042d5a3ce05367a0b8d0a",
     "m_Title": "Assemblage",
     "m_Position": {
-        "x": -827.999755859375,
+        "x": -828.0,
         "y": -416.0
     }
 }
@@ -11636,8 +11636,8 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1196.0,
-            "y": 338.9999694824219,
+            "x": -1206.0,
+            "y": 261.0,
             "width": 128.0,
             "height": 101.00003051757813
         }
@@ -11745,7 +11745,7 @@
     "m_ObjectId": "f5cc8ac1d98743da8c66a3814de8e267",
     "m_Title": "Couleur",
     "m_Position": {
-        "x": -2403.333251953125,
+        "x": -2403.0,
         "y": 280.0
     }
 }
