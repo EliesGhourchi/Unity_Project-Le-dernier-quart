@@ -1269,6 +1269,11 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4847081024790085648, guid: b25382027e44af141b695846eaf9e567,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1806,6 +1811,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3334597317085260309}
     m_Modifications:
+    - target: {fileID: 1871203778561005533, guid: 968061d68ad63ea4a8fb1c4cd7f1dbf5,
+        type: 3}
+      propertyPath: m_FarAttachMode
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 8687396737379180650, guid: 968061d68ad63ea4a8fb1c4cd7f1dbf5,
         type: 3}
       propertyPath: m_LocalPosition.x
