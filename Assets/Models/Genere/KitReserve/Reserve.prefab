@@ -138,7 +138,7 @@ Transform:
   - {fileID: 6619459416906663378}
   - {fileID: 4415597543911770389}
   - {fileID: 1370615927454202750}
-  - {fileID: 656467327769956299}
+  - {fileID: 6964106904917056286}
   - {fileID: 535551821959399272}
   - {fileID: 500860157188555764}
   - {fileID: 24409262982494269}
@@ -1288,69 +1288,69 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3334597317085260309}
     m_Modifications:
-    - target: {fileID: 2629108119471665080, guid: 2ba19edb472657143a40c1ae65600a6c,
+    - target: {fileID: 5603938349384072045, guid: 96f14c800a5a78c45b016af46ca72d0c,
         type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.45
       objectReference: {fileID: 0}
-    - target: {fileID: 2629108119471665080, guid: 2ba19edb472657143a40c1ae65600a6c,
+    - target: {fileID: 5603938349384072045, guid: 96f14c800a5a78c45b016af46ca72d0c,
         type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.099999994
       objectReference: {fileID: 0}
-    - target: {fileID: 2629108119471665080, guid: 2ba19edb472657143a40c1ae65600a6c,
+    - target: {fileID: 5603938349384072045, guid: 96f14c800a5a78c45b016af46ca72d0c,
         type: 3}
       propertyPath: m_LocalPosition.z
       value: -0.35000002
       objectReference: {fileID: 0}
-    - target: {fileID: 2629108119471665080, guid: 2ba19edb472657143a40c1ae65600a6c,
+    - target: {fileID: 5603938349384072045, guid: 96f14c800a5a78c45b016af46ca72d0c,
         type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 2629108119471665080, guid: 2ba19edb472657143a40c1ae65600a6c,
+    - target: {fileID: 5603938349384072045, guid: 96f14c800a5a78c45b016af46ca72d0c,
         type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2629108119471665080, guid: 2ba19edb472657143a40c1ae65600a6c,
+    - target: {fileID: 5603938349384072045, guid: 96f14c800a5a78c45b016af46ca72d0c,
         type: 3}
       propertyPath: m_LocalRotation.y
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 2629108119471665080, guid: 2ba19edb472657143a40c1ae65600a6c,
+    - target: {fileID: 5603938349384072045, guid: 96f14c800a5a78c45b016af46ca72d0c,
         type: 3}
       propertyPath: m_LocalRotation.z
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 2629108119471665080, guid: 2ba19edb472657143a40c1ae65600a6c,
+    - target: {fileID: 5603938349384072045, guid: 96f14c800a5a78c45b016af46ca72d0c,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2629108119471665080, guid: 2ba19edb472657143a40c1ae65600a6c,
+    - target: {fileID: 5603938349384072045, guid: 96f14c800a5a78c45b016af46ca72d0c,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2629108119471665080, guid: 2ba19edb472657143a40c1ae65600a6c,
+    - target: {fileID: 5603938349384072045, guid: 96f14c800a5a78c45b016af46ca72d0c,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7514187708451264301, guid: 2ba19edb472657143a40c1ae65600a6c,
+    - target: {fileID: 6708351236622092701, guid: 96f14c800a5a78c45b016af46ca72d0c,
         type: 3}
       propertyPath: m_Name
-      value: Caisse_1
+      value: Caisse_Reserve (1)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 2ba19edb472657143a40c1ae65600a6c, type: 3}
---- !u!4 &656467327769956299 stripped
+  m_SourcePrefab: {fileID: 100100000, guid: 96f14c800a5a78c45b016af46ca72d0c, type: 3}
+--- !u!4 &6964106904917056286 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 2629108119471665080, guid: 2ba19edb472657143a40c1ae65600a6c,
+  m_CorrespondingSourceObject: {fileID: 5603938349384072045, guid: 96f14c800a5a78c45b016af46ca72d0c,
     type: 3}
   m_PrefabInstance: {fileID: 3269695147647230067}
   m_PrefabAsset: {fileID: 0}
@@ -1489,7 +1489,7 @@ PrefabInstance:
     - target: {fileID: 6708351236622092701, guid: 96f14c800a5a78c45b016af46ca72d0c,
         type: 3}
       propertyPath: m_Name
-      value: Caisse_0
+      value: Caisse_Reserve
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
