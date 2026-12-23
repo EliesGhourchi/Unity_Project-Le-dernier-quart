@@ -41,12 +41,12 @@ Material:
     - _QueueControl: 0
     - _QueueOffset: 0
     m_Colors:
-    - _CouleurBas: {r: 0.19019608, g: 0.21960784, b: 0.35, a: 1}
+    - _CouleurBas: {r: 0.84488064, g: 0.8229607, b: 0.8127268, a: 1}
     - _CouleurDisqueLune: {r: 0.8666667, g: 0.9019608, b: 1, a: 0.6745098}
-    - _CouleurDisqueSoleil: {r: 0.5480392, g: 0.2627451, b: 0.33823532, a: 1}
-    - _CouleurHaut: {r: 0.063725494, g: 0.09803922, b: 0.19313726, a: 1}
-    - _DirLune: {r: -0.6989708, g: 0.15126084, b: 0.6989708, a: 0}
-    - _DirSoleil: {r: 0.44939718, g: -0.43837118, b: -0.77837837, a: 0}
+    - _CouleurDisqueSoleil: {r: 1, g: 0.8857633, b: 0.7025659, a: 1}
+    - _CouleurHaut: {r: 0.29274422, g: 0.50759816, b: 0.7649557, a: 1}
+    - _DirLune: {r: -0.70197994, g: -0.12020063, b: 0.7019799, a: 0}
+    - _DirSoleil: {r: 0.47927225, g: 0.28494388, b: -0.83012354, a: 0}
   m_BuildTextureStacks: []
 --- !u!114 &2759782758041375550
 MonoBehaviour:

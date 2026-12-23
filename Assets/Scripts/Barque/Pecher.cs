@@ -17,12 +17,16 @@ public class Pecher : MonoBehaviour
     [SerializeField] private int cptrPrises=0;
     [SerializeField] private GameObject Recolte;
     [SerializeField] private GameObject Hamecon;
+
+    [SerializeField] private FilDePeche fil;
     private bool finPeche = false;
     public void RangerLigne(){
         CancelInvoke("Mordre");
         etat=Etat.Repos;
         finPeche= true;
+        fil.Remonter();
     }
+    
     public void AppuiGachette()
     {
         switch (etat)
@@ -65,12 +69,14 @@ public class Pecher : MonoBehaviour
         etat = Etat.LigneLancee;
         Debug.Log("ligne lancée !");
         Invoke("Mordre",Random.Range(TminPeche, TMaxPeche));
+        fil.Lancer();
     }
 
     private void Mordre()
     {
         etat = Etat.CaMord;
         Debug.Log("Ca Mord !");
+        
     }
     private void Ferrer()
     {
@@ -78,6 +84,7 @@ public class Pecher : MonoBehaviour
         Debug.Log("Attrapé !");
         Recolte = Instantiate(prises[cptrPrises], Hamecon.transform.position, Quaternion.identity, Hamecon.transform);
         cptrPrises = (cptrPrises+1)%prises.Length;
+        fil.Remonter();
     }
 
     // Start is called before the first frame update
