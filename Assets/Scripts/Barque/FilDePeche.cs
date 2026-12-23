@@ -12,10 +12,17 @@ public class FilDePeche : MonoBehaviour
     [SerializeField] private Vector3 vitesseHamecon;
     [SerializeField] private float vitesseDeplacement=0.1f;
     [Header("flotteur")]
-    [SerializeField] private bool dansEau;
+    private bool dansEau;
     [SerializeField] private Vector3 pointEau;
     [SerializeField] private float distanceLancer = 3.0f;
     [SerializeField] private float niveauEau = 0.1f;
+    //visuel
+    private bool mord=false;
+
+    public void Mordre()
+    {
+        mord=true;
+    }
 
     public void Lancer()
     {
@@ -31,6 +38,7 @@ public class FilDePeche : MonoBehaviour
     public void Remonter()
     {
         dansEau=false;
+        mord=false;
     }
 
     // Start is called before the first frame update
@@ -47,6 +55,10 @@ public class FilDePeche : MonoBehaviour
         if (dansEau)
         {
             cible = pointEau;
+            if (mord)
+            {
+                cible.y -= 0.25f + Mathf.Sin(Time.time * 15f) * 0.1f;
+            }
         }
         else
         {
@@ -54,6 +66,7 @@ public class FilDePeche : MonoBehaviour
 
         }
         hamecon.position = Vector3.SmoothDamp(hamecon.position, cible, ref vitesseHamecon, vitesseDeplacement);
+        ligne.positionCount = points.Length;
         for(int i = 0; i < points.Length; i++)
         {
             ligne.SetPosition(i, points[i].position);

@@ -2,31 +2,27 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.XR.CoreUtils;
 using UnityEngine;
-
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
+using UnityEngine.XR.Interaction.Toolkit.Interactors;
 public class Pecher : MonoBehaviour
 {
-
+    [Header("Reglage peche")]
     [SerializeField] private float TminPeche = 3f;
     [SerializeField] private float TMaxPeche = 6f;
-    private enum Etat { Repos, LigneLancee, CaMord }
-    private Etat etat = Etat.Repos;
-
-
-    [SerializeField] private GameObject[] prises;
-    private int appats = 4; // nombres d'appats
     [SerializeField] private int cptrPrises=0;
     [SerializeField] private GameObject Recolte;
     [SerializeField] private GameObject Hamecon;
+    private enum Etat { Repos, LigneLancee, CaMord }
+    private Etat etat = Etat.Repos;
+    private int appats = 4; // nombres d'appats
 
+    [Header("Element Canne")]
+    [SerializeField] private XRGrabInteractable canne;
+    [SerializeField] private GameObject[] prises;
     [SerializeField] private FilDePeche fil;
+
     private bool finPeche = false;
-    public void RangerLigne(){
-        CancelInvoke("Mordre");
-        etat=Etat.Repos;
-        finPeche= true;
-        fil.Remonter();
-    }
-    
+
     public void AppuiGachette()
     {
         switch (etat)
@@ -75,7 +71,10 @@ public class Pecher : MonoBehaviour
     private void Mordre()
     {
         etat = Etat.CaMord;
+        fil.Mordre();
         Debug.Log("Ca Mord !");
+        var main = canne.firstInteractorSelecting as XRBaseInputInteractor;
+        if (main != null) main.SendHapticImpulse(0.7f, 0.5f);
         
     }
     private void Ferrer()
@@ -86,7 +85,13 @@ public class Pecher : MonoBehaviour
         cptrPrises = (cptrPrises+1)%prises.Length;
         fil.Remonter();
     }
-
+    public void RangerLigne(){
+        CancelInvoke("Mordre");
+        etat=Etat.Repos;
+        finPeche= true;
+        fil.Remonter();
+    }
+    
     // Start is called before the first frame update
     void Start()
     {
