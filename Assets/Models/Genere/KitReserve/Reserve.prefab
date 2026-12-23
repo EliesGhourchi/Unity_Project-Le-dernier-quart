@@ -408,7 +408,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5014731032218236832}
   - component: {fileID: 6118411632642410825}
-  - component: {fileID: 5135336538697240470}
   m_Layer: 0
   m_Name: Mouette
   m_TagString: Untagged
@@ -494,27 +493,6 @@ SkinnedMeshRenderer:
     m_Center: {x: 0, y: -0.06826042, z: 0.13116544}
     m_Extent: {x: 0.11287359, y: 0.35598183, z: 0.14874968}
   m_DirtyAABB: 0
---- !u!65 &5135336538697240470
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6386081722394788902}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 0.7119641, y: 0.22574753, z: 0.29749978}
-  m_Center: {x: 0.068260424, y: -0.0000010094162, z: -0.040834486}
 --- !u!1 &7433275810263494088
 GameObject:
   m_ObjectHideFlags: 0

@@ -16,11 +16,14 @@ public class CrashBateau : MonoBehaviour
     [Header("Horn")]
     [SerializeField] private AudioSource sourceHorn;
     [SerializeField] private AudioClip sonsHorn;
-
+    [Header("Crash")]
+    [SerializeField] private Transform departCrash;
+    [SerializeField] private Transform epave;
+    [SerializeField] private float vitesseBateau =8.0f;
 
 
     [SerializeField] private bool dejaFait=false;
-
+    bool corneJouee = false;
 
 
     [ContextMenu("Declencher")]
@@ -37,9 +40,22 @@ public class CrashBateau : MonoBehaviour
 
     public IEnumerator Crash()
     {   
-        sourceHorn.transform.position = bateauAuLoin.transform.position;
-        sourceHorn.PlayOneShot(sonsHorn);
-        yield return new WaitForSeconds(5.0f);
+        bateauAuLoin.transform.position=departCrash.position;
+        bateauAuLoin.transform.rotation=departCrash.rotation;
+  
+        while (Vector3.Distance(bateauAuLoin.transform.position, epave.position) > 5f)
+        {
+
+            bateauAuLoin.transform.position=Vector3.MoveTowards(bateauAuLoin.transform.position,epave.position,vitesseBateau * Time.deltaTime);
+            yield return null;
+            if (Vector3.Distance(bateauAuLoin.transform.position, epave.position) <= 55f && !corneJouee)
+            {
+                sourceHorn.transform.position = bateauAuLoin.transform.position;
+                sourceHorn.PlayOneShot(sonsHorn);
+                corneJouee=true;
+            }
+        }
+
         
         eclair.SetActive(true);
         bateauAuLoin.SetActive(false);
