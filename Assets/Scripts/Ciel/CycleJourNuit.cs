@@ -6,6 +6,7 @@ public class CycleJourNuit : MonoBehaviour
 {
 
     [SerializeField] private float progression =0.0f;
+    public float Progression => progression;
     [SerializeField] private float plafond =0.3f;
     [SerializeField] private float vitesse =0.05f;
 

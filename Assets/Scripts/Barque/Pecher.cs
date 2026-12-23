@@ -20,7 +20,9 @@ public class Pecher : MonoBehaviour
     [SerializeField] private XRGrabInteractable canne;
     [SerializeField] private GameObject[] prises;
     [SerializeField] private FilDePeche fil;
-
+    [Header("Position canne")]
+    [SerializeField] private Vector3 placeCanne;
+    [SerializeField] private Quaternion rotationCanne;
     private bool finPeche = false;
 
     public void AppuiGachette()
@@ -59,6 +61,11 @@ public class Pecher : MonoBehaviour
         }
     }
 
+    public void Reposer()
+    {
+        transform.localPosition=placeCanne;
+        transform.localRotation=rotationCanne;
+    }
     private void Lancer()
     {
         appats--;
@@ -96,6 +103,8 @@ public class Pecher : MonoBehaviour
     void Start()
     {
         appats = prises.Length;
+        placeCanne = transform.localPosition;
+        rotationCanne = transform.localRotation;
     }
 
     // Update is called once per frame

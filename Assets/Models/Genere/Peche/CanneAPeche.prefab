@@ -117,7 +117,19 @@ MonoBehaviour:
       m_Calls: []
   m_SelectExited:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1874151765182296047}
+        m_TargetAssemblyTypeName: Pecher, Assembly-CSharp
+        m_MethodName: Reposer
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_FirstFocusEntered:
     m_PersistentCalls:
       m_Calls: []
@@ -218,13 +230,15 @@ MonoBehaviour:
   cptrPrises: 0
   Recolte: {fileID: 0}
   Hamecon: {fileID: 2761441327228059042}
-  canne: {fileID: 0}
+  canne: {fileID: 6351167970804458607}
   prises:
   - {fileID: 6960543427192605882, guid: 09fb057593e86f5459649e1881960cc3, type: 3}
   - {fileID: 4760842681400641982, guid: a9273e1f6dcdb8744b0d33a78237e117, type: 3}
   - {fileID: 6960543427192605882, guid: 09fb057593e86f5459649e1881960cc3, type: 3}
   - {fileID: 318611074328245670, guid: 87892b9dba732d042a4192824eb2a062, type: 3}
   fil: {fileID: 4276093101883215946}
+  placeCanne: {x: 0, y: 0, z: 0}
+  rotationCanne: {x: 0, y: 0, z: 0, w: 0}
 --- !u!1 &677282867630620540
 GameObject:
   m_ObjectHideFlags: 0

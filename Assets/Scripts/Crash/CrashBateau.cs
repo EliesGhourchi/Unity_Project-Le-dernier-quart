@@ -59,6 +59,7 @@ public class CrashBateau : MonoBehaviour
         
         eclair.SetActive(true);
         bateauAuLoin.SetActive(false);
+        sourceCrash.PlayOneShot(sonsCrash);
         crash.SetActive(true);
         yield return new WaitForSeconds(0.15f);
 
@@ -72,8 +73,7 @@ public class CrashBateau : MonoBehaviour
         yield return new WaitForSeconds(0.4f);
         sourceTonnerre.transform.position = eclair.transform.position;
         sourceTonnerre.PlayOneShot(sonsTonnerre);
-        yield return new WaitForSeconds(0.5f);
-        sourceCrash.PlayOneShot(sonsCrash);
+
         
     }
 
