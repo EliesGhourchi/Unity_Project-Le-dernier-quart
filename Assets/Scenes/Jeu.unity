@@ -13281,7 +13281,6 @@ Transform:
   m_Children:
   - {fileID: 1431361555}
   - {fileID: 1779590782}
-  - {fileID: 2139072017}
   - {fileID: 1420354827}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -14775,6 +14774,12 @@ BoxCollider:
 --- !u!1 &1567216641 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1987470394828055652, guid: d769789586285334fa46cc7d66e3e1f3,
+    type: 3}
+  m_PrefabInstance: {fileID: 2134365618}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1567216644 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6924565767011829832, guid: d769789586285334fa46cc7d66e3e1f3,
     type: 3}
   m_PrefabInstance: {fileID: 2134365618}
   m_PrefabAsset: {fileID: 0}
@@ -18832,7 +18837,11 @@ PrefabInstance:
     m_RemovedComponents:
     - {fileID: 8655301959069875948, guid: d769789586285334fa46cc7d66e3e1f3, type: 3}
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 6924565767011829832, guid: d769789586285334fa46cc7d66e3e1f3,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2139072017}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d769789586285334fa46cc7d66e3e1f3, type: 3}
 --- !u!1 &2139072016
@@ -18860,12 +18869,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2139072016}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0.9063079, z: 0, w: 0.42261827}
-  m_LocalPosition: {x: -200, y: -0.5, z: 300}
+  m_LocalRotation: {x: -0, y: -1, z: -0, w: 0}
+  m_LocalPosition: {x: -716.7418, y: 0, z: 79.254745}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1148898993}
+  m_Father: {fileID: 1567216644}
   m_LocalEulerAnglesHint: {x: 0, y: -130, z: 0}
 --- !u!82 &2139072018
 AudioSource:
