@@ -4,6 +4,7 @@ using Unity.XR.CoreUtils;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
+using TMPro;
 public class Pecher : MonoBehaviour
 {
     [Header("Reglage peche")]
@@ -24,6 +25,20 @@ public class Pecher : MonoBehaviour
     [SerializeField] private Vector3 placeCanne;
     [SerializeField] private Quaternion rotationCanne;
     private bool finPeche = false;
+    [Header("Text Ardoise")]
+    [SerializeField] private TMP_Text ardoise;
+    public void MajArdoise()
+    {
+        if (appats == 0)
+        {
+            ardoise.text = "\n<size=150%>Plus d'appâts !" + "\n<size=75%>\nPour partir :\nmoteur à l'arrière";
+        }
+        else
+        {
+            ardoise.text = "\n<size=200%>Appâts : " + appats + "\n<size=75%>\nPour partir :\nmoteur à l'arrière";
+        }
+        
+    }
 
     public void AppuiGachette()
     {
@@ -69,6 +84,7 @@ public class Pecher : MonoBehaviour
     private void Lancer()
     {
         appats--;
+        MajArdoise();
         etat = Etat.LigneLancee;
         Debug.Log("ligne lancée !");
         Invoke("Mordre",Random.Range(TminPeche, TMaxPeche));
@@ -105,6 +121,8 @@ public class Pecher : MonoBehaviour
         appats = prises.Length;
         placeCanne = transform.localPosition;
         rotationCanne = transform.localRotation;
+        ardoise.fontMaterial.renderQueue = 2005;
+        MajArdoise();
     }
 
     // Update is called once per frame

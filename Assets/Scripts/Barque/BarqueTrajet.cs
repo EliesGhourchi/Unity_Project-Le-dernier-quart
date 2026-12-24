@@ -1,39 +1,49 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 public class BarqueTrajet : MonoBehaviour
 {
+    [Header("Parametres bateau")]
     [SerializeField] private bool BarqueEnMarche=false;
     [SerializeField] private float vitesseMax=5.0f;
     [SerializeField] private float vitesse=0.0f;
     [SerializeField] private float vitesseAcceleration=1.0f;
     [SerializeField] private float vitesseRotation=45.0f;
-    private Vector3 tronconArrivee;
-    private Vector3 tronconDepart;
+
     [SerializeField] private Rigidbody rb;
     
     [SerializeField] private Transform Player;
     [SerializeField] private UnityEvent onAmmare;
     [SerializeField] private Transform[] pointsTrajet;
+    private Vector3 tronconArrivee;
+    private Vector3 tronconDepart;
     private int indexPoint=0;
 
+    [Header("Moteur")]
+    [SerializeField] private AudioSource sourceMoteur;
+    [SerializeField] private Transform moteur;
+    [SerializeField] private Quaternion reposMoteur;
 
     public void LancerTrajet(){
+        if (BarqueEnMarche || indexPoint == pointsTrajet.Length - 1) return;
         BarqueEnMarche=true;
+        sourceMoteur.Play();
     }
     public void Ammare(){
         BarqueEnMarche=false;
         vitesse=0;
         Player.SetParent(null);
         onAmmare.Invoke();
-
+        sourceMoteur.Stop();
     }
 
     // Start is called before the first frame update
     void Start()
     {
         rb=GetComponent<Rigidbody>();
+        reposMoteur = moteur.localRotation;
     }
 
     // Update is called once per frame
@@ -41,8 +51,10 @@ public class BarqueTrajet : MonoBehaviour
     {
         float rayonVirage = 10f;
         float d = 10f;
+        sourceMoteur.pitch = 0.8f + 0.5f * vitesse / vitesseMax;
 
         if (!BarqueEnMarche) return;
+        moteur.localRotation = reposMoteur * Quaternion.Euler(0, 0, Mathf.Sin(Time.time * 60f) * 0.7f);
         float distance = Vector3.Distance(rb.position, pointsTrajet[indexPoint].position);
         rayonVirage=vitesse/(vitesseRotation*Mathf.Deg2Rad);
 
