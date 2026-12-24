@@ -49,6 +49,7 @@ public class Pecher : MonoBehaviour
                     if (Recolte!=null && Recolte.transform.parent == Hamecon.transform)
                     {
                         Debug.Log("decorcher la prise");
+                        ardoise.text = "\n<size=150%>Décroche\nta prise !";
                         //animation future / retour visuel pour le joueurs
                     }
                     else
