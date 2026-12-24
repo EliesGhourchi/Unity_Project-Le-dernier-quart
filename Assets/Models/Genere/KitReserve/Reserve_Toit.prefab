@@ -282,7 +282,7 @@ HingeJoint:
   m_Anchor: {x: 0, y: 0, z: 0}
   m_Axis: {x: 1, y: 0, z: 0}
   m_AutoConfigureConnectedAnchor: 1
-  m_ConnectedAnchor: {x: -16.32, y: 4.093508, z: 1.36}
+  m_ConnectedAnchor: {x: 0, y: 2.5635078, z: 0}
   serializedVersion: 2
   m_UseSpring: 0
   m_Spring:
@@ -600,7 +600,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 2147483647
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8687396737379180650
 Transform:
   m_ObjectHideFlags: 0
