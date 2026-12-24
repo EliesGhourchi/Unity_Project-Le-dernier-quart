@@ -13,13 +13,14 @@ public class PorteMain : MonoBehaviour
     private Transform main;
     private float decalage = 0.0f;
     private float angleActuel = 0.0f;
+    private Vector3 axe;
 
 
 
 public float AngleMain()
 {
-    Vector3 directionMain = Vector3.ProjectOnPlane(main.position - transform.position, Vector3.up);
-    return Vector3.SignedAngle(directionFerme, directionMain, Vector3.up);
+    Vector3 directionMain = Vector3.ProjectOnPlane(main.position - transform.position, axe);
+    return Vector3.SignedAngle(directionFerme, directionMain, axe);
 }
     public void Prendre(SelectEnterEventArgs args)
     {
@@ -36,8 +37,9 @@ public float AngleMain()
     // Start is called before the first frame update
     void Start()
     {
-        rotationDepart=transform.rotation;
-        directionFerme = Vector3.ProjectOnPlane(poignee.position - transform.position, Vector3.up);
+        rotationDepart = transform.rotation;
+        axe = transform.up;
+        directionFerme = Vector3.ProjectOnPlane(poignee.position - transform.position, axe);
     }
 
     // Update is called once per frame
@@ -47,6 +49,6 @@ public float AngleMain()
         {
             angleActuel = Mathf.Clamp(AngleMain() - decalage, angleMin, angleMax);
         }
-        transform.rotation = Quaternion.AngleAxis(angleActuel, Vector3.up) * rotationDepart;
+        transform.rotation = Quaternion.AngleAxis(angleActuel, axe) * rotationDepart;
     }
 }
